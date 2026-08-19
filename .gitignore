@@ -1,0 +1,27 @@
+# Backup output
+grafana-backups/
+backups/
+*.zip
+*.tar
+*.tar.gz
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+*.secret
+*.key
+*.pem
+credentials
+credentials.json
+
+# Temporary files
+tmp/
+*.tmp
+*.log
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
