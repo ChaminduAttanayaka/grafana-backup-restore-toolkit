@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Errexit (-e) is intentionally not set so that one failed API call does not
+# stop the remaining exports; each step reports its own result instead.
 set -uo pipefail
 
 GRAFANA_URL="${GRAFANA_URL:-}"
