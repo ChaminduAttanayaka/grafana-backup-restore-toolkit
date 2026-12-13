@@ -1,6 +1,33 @@
 # Grafana Backup & Restore Toolkit
 
+[![ci](https://github.com/ChaminduAttanayaka/grafana-backup-restore-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/ChaminduAttanayaka/grafana-backup-restore-toolkit/actions/workflows/ci.yml)
+
 A Bash-based toolkit for backing up and safely restoring Grafana configuration through the Grafana HTTP API.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph SRC["Source Grafana"]
+      A1[Dashboards and folders]
+      A2[Datasources]
+      A3[Alert rules, contact points, policies]
+      A4[Users and org members]
+    end
+    B[grafana-backup.sh] -->|HTTP API, service account token| A1 & A2 & A3
+    BU[grafana-user-backup.sh] -->|HTTP API, admin basic auth| A4
+    B --> Z[(Timestamped backup folder and ZIP)]
+    BU --> Z
+    Z --> R[grafana-restore.sh]
+    R -->|DRY_RUN=true preview| P[Plan: create, skip, remap UIDs]
+    R -->|DRY_RUN=false| DST
+    subgraph DST["Target Grafana"]
+      D1[Folders]
+      D2[Datasources]
+      D3[Dashboards with remapped datasource UIDs]
+      D4[Alerting, opt-in]
+    end
+```
 
 ## Features
 
