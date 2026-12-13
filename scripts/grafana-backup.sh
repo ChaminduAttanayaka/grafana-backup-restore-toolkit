@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# Errexit (-e) is intentionally not set: the script keeps going when a single
+# dashboard, folder or datasource fails, counts the failure and reports it in
+# the summary. Arithmetic like ((count+=1)) also returns non-zero when the
+# count starts at 0, which would abort the run under -e.
 set -uo pipefail
 
 GRAFANA_URL="${GRAFANA_URL:-}"

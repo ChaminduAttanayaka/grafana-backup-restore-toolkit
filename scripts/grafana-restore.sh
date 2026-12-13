@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# Errexit (-e) is intentionally not set: the script keeps going when a single
+# dashboard, folder or datasource fails, counts the failure and reports it in
+# the summary. Arithmetic like ((count+=1)) also returns non-zero when the
+# count starts at 0, which would abort the run under -e.
 set -uo pipefail
 
 NEW_GRAFANA_URL="${NEW_GRAFANA_URL:-}"
@@ -40,7 +44,7 @@ echo '{}' > "$TMP_DIR/datasource-map.json"
 echo '{}' > "$TMP_DIR/folder-map.json"
 
 DS_FILE="$BACKUP_DIR/datasources/all-datasources.json"
-while IFS=$'\t' read -r OLD_UID NAME TYPE; do
+while IFS=$'\t' read -r OLD_UID NAME _TYPE; do
   [[ -n "$OLD_UID" ]] || continue
   existing_by_name="$(jq --arg name "$NAME" '[.[] | select(((.name//"")|ascii_downcase)==($name|ascii_downcase))][0] // empty' "$TMP_DIR/existing-datasources.json")"
   if [[ -n "$existing_by_name" ]]; then
